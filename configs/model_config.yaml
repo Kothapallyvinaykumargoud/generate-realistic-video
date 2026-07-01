@@ -1,0 +1,25 @@
+model:
+  hidden_dim: 256         # Feature dimension output by each encoder
+  num_heads: 4            # Number of attention heads in cross-attention fusion
+  encoder_layers: 3       # Number of conv layers in each CNN encoder
+  lidar_points: 1000      # Number of LiDAR points sampled per frame
+  image_size: 256         # Height and width all images are resized to
+
+training:
+  batch_size: 2           # Small batch — safe for Colab T4 (15 GB VRAM)
+  lr: 0.0001              # Learning rate for Adam optimizer
+  epochs: 10              # Epochs for the demo training run
+  checkpoint_every: 5     # Save model checkpoint every N epochs
+  perceptual_weight: 0.1  # Weight of perceptual loss vs L1 loss
+
+data:
+  image_size: 256
+  num_seg_classes: 19     # nuScenes panoptic segmentation classes
+  lidar_max_points: 1000  # Max LiDAR points per frame (random sample if more)
+  depth_min: 0.1          # Min valid depth value in meters
+  depth_max: 80.0         # Max valid depth value in meters
+
+paths:
+  output_dir: "./outputs"
+  checkpoint_dir: "./outputs/checkpoints"
+  log_dir: "./outputs/logs"
